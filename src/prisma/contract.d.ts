@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'cfc3052c3297b205eda5d55503af6fa93e2dc5b832f40ce8fcd25254e068a59e'>;
+  StorageHashBase<'9baf2c6d097825349fb1a1e17e8e745dac5541bdfe9ae853185740f6d8063cdd'>;
 export type ExecutionHash =
   ExecutionHashBase<'2e4d9c7a6d5fbac4c8ff27c5fddbec52e64603727a00d9c1a0403a318dcbaf3c'>;
 export type ProfileHash =
@@ -452,8 +452,10 @@ export namespace Models {
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
     email: FieldOutputTypes['public']['User']['email'];
     fullName: FieldOutputTypes['public']['User']['fullName'];
+    hashPassword: FieldOutputTypes['public']['User']['hashPassword'];
     id: FieldOutputTypes['public']['User']['id'];
     isActive: FieldOutputTypes['public']['User']['isActive'];
+    isPrimary: FieldOutputTypes['public']['User']['isPrimary'];
     passwordHash: FieldOutputTypes['public']['User']['passwordHash'];
     systemRole: FieldOutputTypes['public']['User']['systemRole'];
     updatedAt: FieldOutputTypes['public']['User']['updatedAt'];
@@ -927,6 +929,16 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly hashPassword: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', true>;
+                  };
+                  readonly many: false;
+                };
                 readonly id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
@@ -944,6 +956,16 @@ type ContractBase = Omit<
                   readonly default: {
                     readonly kind: 'literal';
                     readonly value: DefaultLiteralValue<'pg/bool@1', true>;
+                  };
+                  readonly many: false;
+                };
+                readonly isPrimary: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
                   };
                   readonly many: false;
                 };
@@ -1528,11 +1550,19 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly hashPassword: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
               readonly isActive: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly isPrimary: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
               };
@@ -1612,8 +1642,10 @@ type ContractBase = Omit<
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly email: { readonly column: 'email' };
                 readonly fullName: { readonly column: 'fullName' };
+                readonly hashPassword: { readonly column: 'hashPassword' };
                 readonly id: { readonly column: 'id' };
                 readonly isActive: { readonly column: 'isActive' };
+                readonly isPrimary: { readonly column: 'isPrimary' };
                 readonly passwordHash: { readonly column: 'passwordHash' };
                 readonly systemRole: { readonly column: 'systemRole' };
                 readonly updatedAt: { readonly column: 'updatedAt' };

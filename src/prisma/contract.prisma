@@ -51,6 +51,8 @@ model User {
   avatarUrl       String?
   systemRole      SystemRole         @default(USER)
   isActive        Boolean            @default(true)
+  isPrimary       Boolean            @default(false) // dánh dấu tài khoản admin chính
+  hashPassword    Boolean            @default(true) // đánh dấu tài khoản cần cấp maajtj khẩu
   createdAt       DateTime           @default(now())
   updatedAt       temporal.UpdatedAt
 

@@ -3,6 +3,7 @@ import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { EnvConfig } from './config';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -22,6 +23,21 @@ async function bootstrap() {
       transform: true,            // tự ép kiểu dữ liệu theo DTO / @Type()
     }),
   );
+  const swaggerConfig = new DocumentBuilder()
+    .setTitle('TaskFlow API')
+    .setDescription('Tài liệu API cho dự án NestJS - TaskFlow')
+    .setVersion('1.0')
+    .addBearerAuth()
+    .build();
+
+  const documentFactory = () =>
+    SwaggerModule.createDocument(app, swaggerConfig);
+
+  SwaggerModule.setup('docs', app, documentFactory, {
+    swaggerOptions: {
+      persistAuthorization: true, // giữ token khi F5 trang /docs
+    },
+  });
 
   await app.listen(port);
 

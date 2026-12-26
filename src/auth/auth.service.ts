@@ -16,7 +16,7 @@ export class AuthService {
         const email = normalizeEmail(dto.email);
 
         const user = await this.prisma.orm.public.User
-            .select('id', 'email', 'fullName', 'passwordHash')
+            .select('id', 'email', 'fullName', 'passwordHash', 'systemRole')
             .first({ email });
 
         const inValid = await this.passwordHasher.verify(dto.password, user?.passwordHash);
@@ -26,11 +26,13 @@ export class AuthService {
         }
 
         const token = await this.tokens.issue(String(user.id), {
-            method: 'password'
+            method: 'password',
+
         });
 
         return {
-            ...token
+            ...token,
+            role: user.systemRole
         };
 
     }

@@ -9,6 +9,7 @@ import { AuthenticationModule } from '@nestjs/authentication';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { TransformInterceptor, LoggingInterceptor } from './common/interceptors';
 import { AllExceptionsFilter } from './common/filters';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { AllExceptionsFilter } from './common/filters';
     }),
     AuthModule,
     PrismaModule,
+    UsersModule,
 
   ],
   controllers: [AppController],

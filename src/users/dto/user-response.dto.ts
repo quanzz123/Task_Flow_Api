@@ -1,4 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
+import { PaginationMetaDto } from "../../common/dto";
 
 export class UserResDro {
 
@@ -11,8 +12,8 @@ export class UserResDro {
     @ApiProperty({ example: 'Long@gmail.com' })
     email: string;
 
-    @ApiProperty({ example: 'https://api.demo.ai/avatar.png' })
-    avatarUrl: string;
+    @ApiProperty({ example: 'https://api.demo.ai/avatar.png', nullable: true })
+    avatarUrl: string | null;
 
     @ApiProperty({ example: true })
     isActive: boolean;
@@ -26,5 +27,14 @@ export class UserResDro {
     @ApiProperty({ example: 'USER' })
     systemRole: string;
 
+}
+
+export class PaginatedUsersResDto {
+
+    @ApiProperty({ type: [UserResDro] })
+    items: UserResDro[];
+
+    @ApiProperty({ type: PaginationMetaDto })
+    meta: PaginationMetaDto;
 
 }

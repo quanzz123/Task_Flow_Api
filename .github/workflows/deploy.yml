@@ -1,0 +1,51 @@
+name: CI/CD Deploy to VPS
+
+on:
+  push:
+    branches:
+      - main # Đổi thành 'dev' nếu bạn muốn push vào dev là tự deploy
+
+jobs:
+  # 1. CI: Kiểm tra code trước khi deploy
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Lint
+        run: yarn lint
+
+      - name: Run unit tests
+        run: yarn test
+
+      - name: Build check
+        run: yarn contract:emit && yarn build
+
+  # 2. CD: Chỉ chạy khi job 'ci' ở trên thành công
+  deploy:
+    needs: ci
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH into NAT VPS and deploy
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          port: ${{ secrets.VPS_PORT }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            cd /var/www/Task_Flow_Api
+            git pull
+            DOCKER_BUILDKIT=0 COMPOSE_PARALLEL_LIMIT=1 docker compose build
+            docker compose up -d
+            docker image prune -f

@@ -1,8 +1,6 @@
 import { ApiPropertyOptional } from "@nestjs/swagger";
-import { IsBoolean, IsIn, IsInt, IsOptional, IsString, Min } from "class-validator";
-import { Type } from 'class-transformer';
-import { number } from "zod";
-import { num } from "@prisma/orm-framework/psl-parser";
+import { IsBoolean, IsIn, IsInt, IsOptional, IsString, Max, Min } from "class-validator";
+import { Transform, Type } from 'class-transformer';
 
 export const USER_SORT_FILTER = [
     'createdAt',
@@ -24,6 +22,11 @@ export class GetUserFIlterDto {
     search?: string;
 
     @IsOptional()
+    @Transform(({ value }) => {
+        if (value === 'true' || value === true) return true;
+        if (value === 'false' || value === false) return false;
+        return value;
+    })
     @IsBoolean()
     @ApiPropertyOptional({
         description: 'is active',
@@ -53,6 +56,7 @@ export class GetUserFIlterDto {
     @IsOptional()
     @IsInt()
     @Min(1)
+    @Max(100)
     @Type(() => Number)
     limit: number = 10;
 

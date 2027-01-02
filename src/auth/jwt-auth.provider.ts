@@ -1,4 +1,4 @@
-import { AuthenticationRegistry, JwtBearerProvider, JwtClaims, RegisterProviderOptions } from "@nestjs/authentication";
+import { AuthenticationRegistry, JwtBearerProvider, JwtClaims } from "@nestjs/authentication";
 import { AuthUser } from "./auth.types";
 import { Injectable } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
@@ -21,7 +21,7 @@ export class JwtAuthProvider extends JwtBearerProvider<AuthUser> {
         }
 
         return this.prisma.orm.public.User
-            .select('id', 'email', 'fullName')
+            .select('id', 'email', 'fullName', 'systemRole')
             .first({ id: userID });
     }
 }

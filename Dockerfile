@@ -6,7 +6,7 @@ WORKDIR /app
 RUN corepack enable
 
 COPY package.json yarn.lock ./
-RUN yarn install --frozen-lockfile
+RUN yarn install --frozen-lockfile --network-concurrency 1 --network-timeout 600000
 
 COPY tsconfig.json tsconfig.build.json nest-cli.json prisma.config.ts ./
 COPY src ./src
@@ -24,7 +24,7 @@ ENV NODE_ENV=production
 RUN corepack enable
 
 COPY package.json yarn.lock ./
-RUN yarn install --frozen-lockfile --production && yarn cache clean
+RUN yarn install --frozen-lockfile --network-concurrency 1 --network-timeout 600000 --production && yarn cache clean
 
 COPY --from=builder /app/dist ./dist
 

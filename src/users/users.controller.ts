@@ -1,20 +1,28 @@
 import {
+    Body,
     Controller,
     Get,
     Param,
     ParseIntPipe,
+    Post,
     Query,
     UseGuards,
 } from '@nestjs/common';
 import {
     ApiBearerAuth,
+    ApiCreatedResponse,
     ApiOkResponse,
     ApiOperation,
     ApiTags,
 } from '@nestjs/swagger';
 import { Roles } from '../common/decorators/roles.decorator';
 import { RolesGuard } from '../common/guards/roles.guard';
-import { GetUserFIlterDto, PaginatedUsersResDto, UserResDro } from './dto';
+import {
+    CreateUserDto,
+    GetUserFIlterDto,
+    PaginatedUsersResDto,
+    UserResDro,
+} from './dto';
 import { UsersService } from './users.service';
 
 @ApiTags('Users')
@@ -24,6 +32,13 @@ import { UsersService } from './users.service';
 @Controller('users')
 export class UsersController {
     constructor(private readonly usersService: UsersService) { }
+
+    @Post()
+    @ApiOperation({ summary: 'Create a new user (Admin only)' })
+    @ApiCreatedResponse({ type: UserResDro })
+    create(@Body() dto: CreateUserDto) {
+        return this.usersService.create(dto);
+    }
 
     @Get()
     @ApiOperation({ summary: 'Get list of users (Admin only)' })
